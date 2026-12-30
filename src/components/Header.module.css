@@ -2,9 +2,10 @@
   position: fixed; inset: 0 0 auto; z-index: var(--z-header);
   display: flex; align-items: center; gap: 0.5rem 1.5rem; min-height: 4.25rem; padding: 0 var(--edge);
 }
-/* Opacity, not background, so the bar fades without repainting the page. */
-.header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white); box-shadow: 0 1px 0 var(--line); transition: opacity 250ms ease; }
-.header[data-overlay='true']::before { opacity: 0; }
+.header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white); box-shadow: 0 1px 0 var(--line); transition: background-color 250ms ease; }
+/* Over the hero the bar takes the page colour, and only once text can slide under it. */
+.header[data-overlay='true']::before { background: var(--field); box-shadow: none; animation: fill linear both; animation-timeline: scroll(root); animation-range: 0 2.5rem; }
+@keyframes fill { from { opacity: 0; } }
 
 .brand { font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1; text-decoration: none; white-space: nowrap; }
 .status { font-size: var(--text-s); font-weight: 550; white-space: nowrap; }

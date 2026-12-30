@@ -59,14 +59,14 @@ export function CustomOrderForm() {
       <div className={styles.intro}>
         <h2 id="commande-titre">Commande personnalisée</h2>
         <p>
-          Un gâteau d’anniversaire, un plateau pour l’équipe, des baguettes pour quarante ? Dites-nous ce qu’il vous faut.
+          Un gâteau d’anniversaire, un plateau pour l’équipe, des baguettes pour quarante&nbsp;? Dites-nous ce qu’il vous faut.
           La boulangerie vous rappelle pour confirmer la faisabilité, le prix et la date.
         </p>
       </div>
 
       <form ref={formRef} className={styles.form} onSubmit={submit} noValidate>
         <fieldset className={styles.types} aria-describedby={errors.type ? `${prefix}-type-error` : undefined}>
-          <legend>Que souhaitez-vous commander ?</legend>
+          <legend>Que souhaitez-vous commander&nbsp;?</legend>
           <div className={styles.typeGrid}>
             {ORDER_TYPES.map((type) => (
               <label key={type.id} className={styles.type}>

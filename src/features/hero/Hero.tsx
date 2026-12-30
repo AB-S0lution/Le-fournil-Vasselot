@@ -15,7 +15,7 @@ const TILT_SPRING = { stiffness: 120, damping: 16, mass: 0.6 };
 
 const HINTS: Record<BiteCount, string> = {
   0: 'Touchez le cookie pour croquer.',
-  1: 'Encore une bouchée ?',
+  1: 'Encore une bouchée\u00a0?',
   2: 'Il en reste un peu.',
   3: 'Presque fini. Touchez pour en reprendre un.',
 };

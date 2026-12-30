@@ -58,10 +58,10 @@ export default function CartDrawer() {
 
           {confirmed ? (
             <div className={styles.confirmation}>
-              <p>Votre numéro à donner en boutique :</p>
+              <p>Votre numéro à donner en boutique&nbsp;:</p>
               <p className={styles.ticket}>{confirmed.reference}</p>
               <p><strong>{confirmed.dayLabel} à {confirmed.slotLabel}</strong><br />au nom de {confirmed.name}. Vous réglez sur place.</p>
-              <p className={styles.demo}>Ceci est une maquette : aucune commande n’a été transmise à la boulangerie.</p>
+              <p className={styles.demo}>Ceci est une maquette&nbsp;: aucune commande n’a été transmise à la boulangerie.</p>
               <Button onClick={close}>Revenir au site</Button>
             </div>
           ) : lines.length === 0 ? (

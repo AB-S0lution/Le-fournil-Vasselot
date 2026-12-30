@@ -12,6 +12,7 @@
 .left, .right { z-index: 1; grid-row: 1; width: 128%; max-width: none; height: auto; will-change: transform; }
 .left { grid-column: 1; justify-self: end; }
 .right { grid-column: 3; justify-self: start; }
+.whole { z-index: 2; grid-area: 1 / 1 / 2 / -1; place-self: center; width: min(36rem, 72svh); height: auto; pointer-events: none; }
 .recipe { grid-column: 2; grid-row: 1; display: grid; gap: 1.75rem; }
 .ingredients { display: grid; gap: 0.9rem; }
 .ingredients li { display: grid; }
@@ -36,12 +37,15 @@
   .track { height: auto; }
   .stage { --joined: 1.7rem; position: static; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; padding: 4rem 0 2rem; }
   .right { grid-column: 2; }
+  .whole { display: none; }
+  .left, .right { opacity: 1 !important; }
   .recipe { grid-column: 1 / -1; grid-row: 2; padding-inline: var(--edge); opacity: 1 !important; }
 }
 @media (max-width: 30rem) { .facts { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
 @media (prefers-reduced-motion: reduce) {
   .track { height: auto; }
   .stage { position: static; }
-  .left, .right { transform: none !important; }
+  .whole { display: none; }
+  .left, .right { transform: none !important; opacity: 1 !important; }
   .recipe { opacity: 1 !important; }
 }

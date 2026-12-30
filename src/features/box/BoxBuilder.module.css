@@ -1,5 +1,5 @@
 .builder {
-  display: grid; gap: clamp(2.5rem, 6vw, 5rem); padding: var(--section) var(--edge);
+  display: grid; gap: clamp(2.5rem, 6vw, 5rem); padding: var(--section) var(--edge); overflow-x: clip;
   background: color-mix(in oklab, var(--field) 20%, var(--white)); transition: background-color 500ms ease;
 }
 .controls { display: grid; gap: 1.75rem; align-content: start; }

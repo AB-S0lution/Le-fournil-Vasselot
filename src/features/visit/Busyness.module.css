@@ -7,7 +7,7 @@
 .days input:checked + span { background: var(--ink); color: var(--white); }
 .days input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 .chart { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: clamp(0.2rem, 0.6vw, 0.45rem); }
-.chart li { display: grid; gap: 0.4rem; }
+.chart li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .bar { display: block; height: 8.5rem; background: var(--ink); border-radius: 0.3rem 0.3rem 0 0; transform-origin: 50% 100%; opacity: 0.32; transition: transform 420ms var(--ease-out), opacity 250ms ease; }
 .chart li[data-quiet='true'] .bar { opacity: 1; }
 .chart li[data-now='true'] .bar { opacity: 0.62; }

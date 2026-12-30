@@ -33,7 +33,7 @@ export function Busyness({ today, hour }: BusynessProps) {
 
   return (
     <div className={styles.busyness}>
-      <h3>Quand passer ?</h3>
+      <h3>Quand passer&nbsp;?</h3>
       <p>Le {dayName}, le plus calme est entre {quiet} h et {quiet + 2} h.</p>
       <fieldset className={styles.days}>
         <legend className="visually-hidden">Jour affiché</legend>

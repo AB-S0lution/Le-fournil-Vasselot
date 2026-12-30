@@ -74,7 +74,7 @@ export function BoxBuilder() {
       <div className={styles.controls}>
         <h2 id="boite-titre">Composez votre boîte</h2>
         <fieldset className={styles.sizes} disabled={closed}>
-          <legend>Combien de cookies ?</legend>
+          <legend>Combien de cookies&nbsp;?</legend>
           <div>
             {BOX_SIZES.map((option) => (
               <label key={option}>

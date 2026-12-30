@@ -13,7 +13,7 @@ export function Reviews() {
         {REVIEWS.map((review) => (
           <li key={review.author}>
             <figure>
-              <blockquote>« {review.quote} »</blockquote>
+              <blockquote>«&nbsp;{review.quote}&nbsp;»</blockquote>
               <figcaption><strong>{review.author}</strong> {review.context}</figcaption>
             </figure>
           </li>
