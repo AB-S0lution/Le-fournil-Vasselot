@@ -11,6 +11,8 @@
 @media (hover: hover) and (pointer: fine) {
   .option:hover input:not(:checked) ~ img { transform: translateY(-0.2rem) rotate(14deg); }
 }
+/* Six labels side by side beside the hero cookie: smaller type until there is room. */
+@media (min-width: 40rem) and (max-width: 84rem) { .option { font-size: 0.8125rem; } }
 @media (max-width: 40rem) {
   .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem 0.5rem; }
   .option { grid-template-columns: 2.25rem auto; justify-items: start; justify-content: start; align-items: center; gap: 0.4rem; min-height: 2.75rem; font-size: 0.875rem; }
