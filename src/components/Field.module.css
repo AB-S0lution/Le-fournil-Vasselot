@@ -1,0 +1,13 @@
+.field { display: grid; gap: 0.4rem; align-content: start; }
+.field[data-wide='true'] { grid-column: 1 / -1; }
+.field label { font-weight: 650; }
+.field :is(input, select, textarea) {
+  width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem;
+  background: var(--white); border: 2px solid var(--ink); border-radius: var(--radius-control); font-size: 1rem;
+  accent-color: var(--ink); caret-color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 7rem; line-height: 1.5; }
+.field ::placeholder { color: #7d6157; opacity: 1; }
+.field [aria-invalid='true'] { border-color: var(--danger); }
+.hint { color: var(--ink-soft); font-size: var(--text-s); }
+.error { color: var(--danger); font-size: var(--text-s); font-weight: 650; }

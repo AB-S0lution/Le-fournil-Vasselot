@@ -1,0 +1,18 @@
+.picker { display: grid; grid-template-columns: repeat(6, minmax(0, 5.75rem)); gap: clamp(0.25rem, 1vw, 0.75rem); }
+.option { position: relative; display: grid; justify-items: center; gap: 0.35rem; cursor: pointer; font-size: var(--text-s); font-weight: 600; line-height: 1.2; }
+.option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.option img { width: 100%; height: auto; transition: transform 260ms var(--ease-out); }
+.option span { padding: 0.1rem 0 0.2rem; background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 2px no-repeat; transition: background-size 260ms var(--ease-out); }
+.option input:checked ~ img { transform: translateY(-0.4rem) scale(1.12); }
+.option input:checked ~ span { background-size: 100% 2px; }
+.option input:focus-visible ~ img { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 50%; }
+.option:active img { transform: scale(0.94); }
+
+@media (hover: hover) and (pointer: fine) {
+  .option:hover input:not(:checked) ~ img { transform: translateY(-0.2rem) rotate(14deg); }
+}
+@media (max-width: 40rem) {
+  .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1rem; }
+  .option { grid-template-columns: 2.75rem auto; justify-items: start; justify-content: start; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+  .option input:checked ~ img { transform: scale(1.14); }
+}

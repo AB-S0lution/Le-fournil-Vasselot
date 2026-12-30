@@ -1,0 +1,29 @@
+.builder {
+  display: grid; gap: clamp(2.5rem, 6vw, 5rem); padding: var(--section) var(--edge);
+  background: color-mix(in oklab, var(--field) 20%, var(--white)); transition: background-color 500ms ease;
+}
+.controls { display: grid; gap: 1.75rem; align-content: start; }
+.sizes legend { margin-bottom: 0.6rem; font-weight: 650; }
+.sizes div { display: flex; gap: 0.5rem; }
+.sizes label { position: relative; cursor: pointer; }
+.sizes input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sizes span { display: grid; place-items: center; min-width: 4rem; height: 3rem; border: 2px solid var(--ink); border-radius: var(--radius-pill); font-weight: 700; transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out); }
+.sizes label:active span { transform: scale(0.96); }
+.sizes input:checked + span { background: var(--ink); color: var(--white); }
+.sizes input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.flavors { display: grid; gap: 0.35rem; }
+.flavors li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; }
+.flavors img { width: 3.5rem; height: 3.5rem; }
+.flavorName { font-weight: 650; line-height: 1.25; }
+
+.preview { display: grid; gap: 1.5rem; align-content: center; justify-items: center; }
+.preview > div { width: 100%; }
+.summary { display: grid; justify-items: center; gap: 0.1rem; text-align: center; }
+.price { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+
+@media (min-width: 60rem) {
+  .builder { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+@media (max-width: 60rem) { .preview { grid-row: auto; } }

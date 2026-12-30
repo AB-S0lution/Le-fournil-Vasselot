@@ -1,0 +1,41 @@
+.hero {
+  position: relative; isolation: isolate; overflow: clip;
+  display: grid; align-content: center; gap: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 4vw, 4rem);
+  min-height: 100svh; padding: 5.5rem var(--edge) 2.75rem;
+}
+.field, .layer { position: absolute; inset: 0; }
+.field { z-index: -1; }
+.layer { background: var(--field); }
+.crumbs { position: absolute; inset: 0; width: 100%; height: 100%; z-index: var(--z-crumbs); pointer-events: none; }
+
+.copy, .stage, .picker { position: relative; z-index: var(--z-content); }
+.copy { display: grid; gap: 1.25rem; justify-items: start; }
+.copy h1 { max-width: 10ch; font-size: var(--text-3xl); font-weight: 900; line-height: 0.94; letter-spacing: -0.025em; }
+.lede { max-width: 26rem; font-size: var(--text-l); font-weight: 500; line-height: 1.4; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.25rem; }
+
+.stage { display: grid; justify-items: center; gap: 0.5rem; perspective: 1200px; }
+.tilt { width: min(100%, 21rem); aspect-ratio: 1; transform-style: preserve-3d; }
+.roller { width: 100%; height: 100%; }
+.cookieButton { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: none; touch-action: manipulation; user-select: none; }
+.cookieButton:focus-visible { outline-offset: 0.5rem; }
+.cookie { position: relative; width: 100%; height: 100%; }
+/* The light comes from the top left, so the shadow stays bottom right while the cookie rolls. */
+.shadow { position: absolute; inset: 0; translate: 3.5% 5%; }
+.shadow img { width: 100%; height: 100%; filter: brightness(0) blur(16px); opacity: 0.34; }
+.hint { max-width: 24rem; min-height: 3em; text-align: center; font-size: var(--text-s); font-weight: 500; }
+
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) min(47vw, 80svh, 46rem); grid-template-rows: auto auto; padding-bottom: 3.5rem; }
+  .copy { align-self: end; }
+  .picker { grid-column: 1; align-self: start; padding-top: 1rem; }
+  .stage { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .tilt { width: 100%; }
+  .hint { min-height: 0; margin-top: -0.75rem; }
+}
+@media (max-width: 40rem) {
+  .hero { padding-top: 5rem; padding-bottom: 2.25rem; }
+  .stage { order: -1; }
+  .tilt { width: min(74vw, 40svh); }
+  .hint { min-height: 0; }
+}

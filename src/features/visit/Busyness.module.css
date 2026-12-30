@@ -1,0 +1,17 @@
+.busyness { display: grid; gap: 0.9rem; align-content: start; }
+.busyness h3 { font-size: var(--text-xl); }
+.days { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-left: -0.5rem; }
+.days label { position: relative; cursor: pointer; }
+.days input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.days span { display: grid; place-items: center; min-width: 3.1rem; min-height: 2.75rem; padding: 0 0.5rem; border-radius: var(--radius-pill); font-weight: 650; transition: background-color 200ms ease, color 200ms ease; }
+.days input:checked + span { background: var(--ink); color: var(--white); }
+.days input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.chart { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: clamp(0.2rem, 0.6vw, 0.45rem); }
+.chart li { display: grid; gap: 0.4rem; }
+.bar { display: block; height: 8.5rem; background: var(--ink); border-radius: 0.3rem 0.3rem 0 0; transform-origin: 50% 100%; opacity: 0.32; transition: transform 420ms var(--ease-out), opacity 250ms ease; }
+.chart li[data-quiet='true'] .bar { opacity: 1; }
+.chart li[data-now='true'] .bar { opacity: 0.62; }
+.hour { height: 1.4em; font-size: 0.8125rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { color: var(--ink-soft); font-size: var(--text-s); }
+@media (hover: hover) and (pointer: fine) { .days label:hover input:not(:checked) + span { background: rgb(42 22 18 / 0.08); } }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
